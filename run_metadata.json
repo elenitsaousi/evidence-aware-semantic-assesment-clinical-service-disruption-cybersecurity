@@ -1,0 +1,26 @@
+{
+  "seed": 20261216,
+  "sampled_latent_cases": 2000,
+  "assessments": 12000,
+  "topology_triples": 143,
+  "oracle_and_trace_checks": 12000,
+  "structural_mutations_rejected": 6,
+  "models": {
+    "monitoring": {
+      "assets": 7,
+      "minimal_routes": 4
+    },
+    "lab_results": {
+      "assets": 7,
+      "minimal_routes": 4
+    },
+    "imaging_results": {
+      "assets": 8,
+      "minimal_routes": 6
+    },
+    "medication_information": {
+      "assets": 8,
+      "minimal_routes": 3
+    }
+  }
+}

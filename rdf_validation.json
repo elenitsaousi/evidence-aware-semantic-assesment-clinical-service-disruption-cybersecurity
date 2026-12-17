@@ -1,0 +1,18 @@
+{
+  "topology_conforms": true,
+  "scenario_fixtures_conform": [
+    "monitoring",
+    "lab_results",
+    "imaging_results",
+    "medication_information"
+  ],
+  "sparql_observation_query_checks": 4,
+  "invalid_mutations_rejected": [
+    "empty service routes",
+    "empty route",
+    "missing route type",
+    "conflicting observation state",
+    "multiple action targets",
+    "duplicate asset observation"
+  ]
+}

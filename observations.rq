@@ -1,0 +1,8 @@
+PREFIX ex: <https://example.org/petra/continuity/>
+SELECT ?scenario ?removed ?asset ?state WHERE {
+  ?scenario a ex:Scenario ; ex:removesAsset ?removed .
+  OPTIONAL {
+    ?scenario ex:hasObservation ?observation .
+    ?observation ex:observedAsset ?asset ; ex:observedState ?state .
+  }
+}

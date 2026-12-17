@@ -1,0 +1,7 @@
+{
+  "cases": 2000,
+  "distinct_schema_valid_mutations": 71,
+  "changed": 97,
+  "false_available": 97,
+  "wrong": 97
+}

@@ -1,0 +1,25 @@
+@prefix ex: <https://example.org/petra/continuity/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+ex:ServiceShape a sh:NodeShape ; sh:targetClass ex:ClinicalService ;
+  sh:property [ sh:path ex:hasRoute ; sh:minCount 1 ; sh:class ex:DeliveryRoute ] .
+ex:RouteShape a sh:NodeShape ; sh:targetClass ex:DeliveryRoute ;
+  sh:property [ sh:path ex:requiresAsset ; sh:minCount 1 ; sh:class ex:Asset ] .
+ex:ObservationShape a sh:NodeShape ; sh:targetClass ex:Observation ;
+  sh:property [ sh:path ex:observedAsset ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ex:Asset ] ;
+  sh:property [ sh:path ex:observedState ; sh:minCount 1 ; sh:maxCount 1 ; sh:in (ex:available ex:unavailable) ] .
+ex:ScenarioShape a sh:NodeShape ; sh:targetClass ex:Scenario ;
+  sh:property [ sh:path ex:assessesService ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ex:ClinicalService ] ;
+  sh:property [ sh:path ex:removesAsset ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ex:Asset ] ;
+  sh:property [ sh:path ex:hasObservation ; sh:class ex:Observation ] ;
+  sh:sparql [
+    sh:message "A scenario must not contain two observations for the same asset." ;
+    sh:select """
+      PREFIX ex: <https://example.org/petra/continuity/>
+      SELECT $this WHERE {
+        $this ex:hasObservation ?o1, ?o2 .
+        ?o1 ex:observedAsset ?asset .
+        ?o2 ex:observedAsset ?asset .
+        FILTER(?o1 != ?o2)
+      }
+    """
+  ] .

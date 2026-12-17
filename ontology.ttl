@@ -1,0 +1,20 @@
+@prefix ex: <https://example.org/petra/continuity/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+ex:ContinuityOntology a owl:Ontology ;
+  rdfs:label "Clinical continuity assessment prototype" .
+ex:ClinicalService a owl:Class .
+ex:DeliveryRoute a owl:Class .
+ex:Asset a owl:Class .
+ex:Scenario a owl:Class .
+ex:Observation a owl:Class .
+ex:ResourceState a owl:Class .
+ex:available a ex:ResourceState .
+ex:unavailable a ex:ResourceState .
+ex:hasRoute a owl:ObjectProperty ; rdfs:domain ex:ClinicalService ; rdfs:range ex:DeliveryRoute .
+ex:requiresAsset a owl:ObjectProperty ; rdfs:domain ex:DeliveryRoute ; rdfs:range ex:Asset .
+ex:assessesService a owl:ObjectProperty ; rdfs:domain ex:Scenario ; rdfs:range ex:ClinicalService .
+ex:removesAsset a owl:ObjectProperty ; rdfs:domain ex:Scenario ; rdfs:range ex:Asset .
+ex:hasObservation a owl:ObjectProperty ; rdfs:domain ex:Scenario ; rdfs:range ex:Observation .
+ex:observedAsset a owl:ObjectProperty ; rdfs:domain ex:Observation ; rdfs:range ex:Asset .
+ex:observedState a owl:ObjectProperty ; rdfs:domain ex:Observation ; rdfs:range ex:ResourceState .

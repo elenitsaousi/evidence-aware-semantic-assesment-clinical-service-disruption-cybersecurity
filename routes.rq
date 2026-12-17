@@ -1,0 +1,6 @@
+PREFIX ex: <https://example.org/petra/continuity/>
+SELECT ?service ?route ?asset WHERE {
+  ?service a ex:ClinicalService ; ex:hasRoute ?route .
+  ?route ex:requiresAsset ?asset .
+}
+ORDER BY ?service ?route ?asset
